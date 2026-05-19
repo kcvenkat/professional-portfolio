@@ -4,28 +4,28 @@ import lucy from "../assets/lucy.png";
 export const projects = [
     {
         id: "network-sim",
-        name: "Small Town Network Simulation",
-        date: "June – September 2025",
-        desc: "A network simulation of a small town using Cisco Packet Tracer.",
+        name: "Network Security Simulation",
+        date: "June 2025 – May 2026",
+        desc: "A network simulation of a secure environment using Cisco Packet Tracer.",
         picture: pkt,
         imageDesc: "Diagram of final network topology",
         
         skillsUsed: [
-            "Networking Fundamentals",
             "Subnetting",
-            "TCP/IP Model",
-            "IP Address Configuration",
-            "Routing (Static & Dynamic)",
-            "Network Topology Design",
+            "TCP/IP Networking",
+            "Routing",
+            "DMZ Architecture",
             "802.1Q VLAN Trunking",
-            "Common Network Troubleshooting"
+            "Cisco ASA Configuration",
+            "NIST RMF",
+            "Access Control List (ACL) Configuration"
         ],
 
         inspiration:
-            "While teaching myself network protocols, I had a difficult time absorbing the concepts without implementing them practically. Sure, I could recite the three steps of the TCP handshake, but I couldn't visualize myself configuring or implementing the protocol itself. So naturally, I set out to look for a software where I could explore these connections and experiment with topologies and eventually stumbled upon Cisco Packet Tracer.",
+            "While teaching myself network protocols, I had a difficult time absorbing the concepts without implementing them practically. Sure, I could recite the three steps of the TCP handshake, but I couldn't visualize myself configuring or implementing the protocol itself. So naturally, I began looking for a software where I could explore these connections and experiment with topologies and eventually stumbled upon Cisco Packet Tracer.",
 
         process:
-            "Firstly, I started by drawing out network diagrams. I learned that mesh topologies were superior, but I wanted to understand why. After experimenting with different topologies for a single network (ex. Bus, Ring, Star, Mesh), I settled with a \"router on a stick\" topology for the networks in the final implementation.\n\n The next steps were to subnet the individual networks and configure VLANs for every section of each network to simulate different departments. After researching 802.1Q trunking, I was able to configure the routers to support VLANs.\n\n When it came time to connect every network together. I had to learn how interactions between routers worked, I configured routing tables to connect each router to each other. Then, to simulate the Internet and NAT, I used an edge router to make a subnet of routers, with each local subnet having its own private network.\n\n Finally, I configured a server with DNS and HTTP to support a README for the project, which provides documentation on commands and methods I used to set up the larger network.",
+            "The project began as a basic topology and routing exercise before evolving into a complete enterprise-style network security simulation. I first designed and tested multiple network topologies to understand the tradeoffs between bus, ring, star, and mesh architectures before settling on a star topology with centralized backbone routing.\n\nEach institution within the simulated town was segmented into separate VLANs representing different departments and wireless networks. I implemented 802.1Q trunking and Router-on-a-Stick inter-VLAN routing to allow communication between segmented subnets while maintaining logical isolation.\n\nAfter establishing local network functionality, I connected all institution routers through a centralized backbone network simulating internet infrastructure. Static routing tables were configured to manage inter-network communication, followed by NAT/PAT implementation to simulate real-world internet behavior and hide internal private addressing.\n\nThe project later evolved into a network security audit simulation. I implemented perimeter ACL filtering, deny-by-default policies, DMZ segmentation, static NAT for public-facing services, and a Cisco ASA 5506-X firewall separating internal employee networks from externally accessible infrastructure.\n\nFinally, I configured DHCP, DNS, and HTTP services to host internal documentation and conducted a formal NIST SP 800-30 risk assessment mapped against NIST SP 800-53 security controls to identify and remediate architectural weaknesses within the simulated environment.",
 
         coursework: [
             "Google Professional Cybersecurity Certificate"
@@ -33,6 +33,8 @@ export const projects = [
 
         relatedLinks: [
             {label: "Github", url: "https://github.com/kcvenkat/network-simulation"},
+            {label: "Network Security Risk Assessment", url: "https://drive.google.com/file/d/1YrsfRoQYSvcZauD8mixMO5DPmfri4oGz/view?usp=sharing"},
+
         ]
     },
     {
@@ -55,7 +57,7 @@ export const projects = [
 
         inspiration: "My favorite superhero is Iron Man. I remember thinking to myself while watching the movies, \"Wouldn't it be nice if I could have something like J.A.R.V.I.S that could help me be more productive?\" I decided to build L.U.C.Y (Literally Understands Commands and Yaps) to make simple scripts that I made on a day-to-day basis, like a calorie calculator or a timer, to increase my productivity.",
 
-        process: "Since I had never called AI-based APIs in the past, I started with research on what AI to use. Initially, I leaned towards Ollama with its powerful locally hosted AI model. However, despite my detailed system prompt, Ollama kept returning improperly formatted strings and I was unable to parse this data accurately to execute actions. As a result, I decided to pivot to Google's Gemini. While it needed an Internet connection to function, it provided vastly more accurate strings of parsable data with the same system prompt.\n\n After learning how to call the Gemini API to extract its natural language response, I started writing the programs to gather speech input and allow the AI to give text-to-speech output using the Python pyttsx3, Speech Recognition, and PyAudio libraries. Then, I made another module to handle file creation, execution, and deletion using the Python subprocess library. Finally, I used the Rich library for terminal UI formatting",
+        process: "Since I had never called AI-based APIs in the past, I started with research on what AI to use. Initially, I leaned towards Ollama with its powerful locally hosted AI model. However, despite my detailed system prompt, Ollama kept returning improperly formatted strings and I was unable to parse this data accurately to execute actions. As a result, I decided to pivot to Google's Gemini. While it needed an Internet connection to function, it provided vastly more accurate strings of parsable data with the same system prompt.\n\n After learning how to call the Gemini API to extract its natural language response, I started writing the programs to gather speech input and allow the AI to give text-to-speech output using the Python pyttsx3, Speech Recognition, and PyAudio libraries. Then, I made another module to handle file creation, execution, and deletion using the Python subprocess library. Finally, I used the Rich library for terminal UI formatting.",
 
         relatedLinks: [
             {label: "Github", url: "https://github.com/kcvenkat/L.U.C.Y"},
