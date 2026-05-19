@@ -33,7 +33,7 @@ export const projects = [
 
         relatedLinks: [
             {label: "Github", url: "https://github.com/kcvenkat/network-simulation"},
-            {label: "Network Security Risk Assessment", url: "https://drive.google.com/file/d/1YrsfRoQYSvcZauD8mixMO5DPmfri4oGz/view?usp=sharing"},
+            {label: "NIST SP 800-30 Risk Assessment Report", url: "https://drive.google.com/file/d/1YrsfRoQYSvcZauD8mixMO5DPmfri4oGz/view?usp=sharing"},
 
         ]
     },
