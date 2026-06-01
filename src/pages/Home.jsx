@@ -56,7 +56,7 @@ function Home(){
         <div className = "about item">
           <div className = "about-content">
             <div className = "about-title">About Me </div>
-            <div className = "about-text">As a <strong>freshman studying Computer Science at Arizona State University</strong>, I've spent my first year actively involved with the EPICS program, collaborating with nonprofits to build software solutions that serve their communities. On the certification side, I'm working toward the <strong>ISC2 Certified in Cybersecurity</strong>.</div>
+            <div className = "about-text">As a <strong>freshman studying Computer Science at Arizona State University</strong>, I've spent my first year actively involved with the EPICS program, collaborating with nonprofits to build software solutions that serve their communities. On the certification side, I'm working toward the <strong>CompTIA Security+</strong>.</div>
             <div className = "about-text">I like honing my skills by using platforms like TryHackMe and partaking in CTF challenges. As a result, I'm comfortable working with security tools like <strong>SIEMs, packet sniffers, and command-line tools like Nmap</strong> for forensic analysis and incident response work. Long term, I'm looking to break into a SOC role, working in <strong>incident response, fraud analysis, or network security.</strong></div>
           </div>
             <div className="pfp"><img src={profilePicture}></img></div>
