@@ -50,13 +50,19 @@
     font-size: 2.3rem;
     margin: 2rem 3rem 0rem 3rem;
 }
-.list-elements{
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+.proj-list-elements {
     font-size: 1.2rem;
-    margin: 0rem 5rem 0rem 5rem;
-    list-style-type: none;
+    margin: 0 5rem;
+    list-style: none;
+}
+
+.numbered-list {
+    list-style-type: decimal;
+    padding-left: 2rem;
+}
+
+.proj-list-elements li {
+    margin-bottom: 0.75rem;
 }
 .long-desc{
     display: flex;
@@ -85,7 +91,7 @@
     font-size: clamp(1.2rem, 5vw, 2.3rem);
     margin: 1rem;
   }
-  .list-elements, .long-desc {
+  .proj-list-elements, .long-desc {
     font-size: clamp(0.9rem, 3.5vw, 1.2rem);
     margin: 0 1rem;
   }

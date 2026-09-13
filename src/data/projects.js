@@ -1,66 +1,197 @@
 import pkt from "../assets/pkt.png";
 import lucy from "../assets/lucy.png";
+import nids from "../assets/nids-image.png";
 
 export const projects = [
-    {
-        id: "network-sim",
-        name: "Network Security Simulation",
-        date: "June 2025 – May 2026",
-        desc: "A network simulation of a secure environment using Cisco Packet Tracer.",
-        picture: pkt,
-        imageDesc: "Diagram of final network topology",
-        
-        skillsUsed: [
-            "Subnetting",
-            "TCP/IP Networking",
-            "Routing",
-            "DMZ Architecture",
-            "802.1Q VLAN Trunking",
-            "Cisco ASA Configuration",
-            "NIST RMF",
-            "Access Control List (ACL) Configuration"
-        ],
+  {
+    id: "ai-nids",
+    name: "NIDS From Scratch",
+    date: "May 2025 - Present",
+    picture: nids,
+    imageDesc: "Image of the NIDS interface",
 
-        inspiration:
-            "While teaching myself network protocols, I had a difficult time absorbing the concepts without implementing them practically. Sure, I could recite the three steps of the TCP handshake, but I couldn't visualize myself configuring or implementing the protocol itself. So naturally, I began looking for a software where I could explore these connections and experiment with topologies and eventually stumbled upon Cisco Packet Tracer.",
+    summary:
+      "A network intrusion detection system built from scratch using Python that leverages large language models to assist with network threat analysis and AI-augmented intrusion detection.",
 
-        process:
-            "The project began as a basic topology and routing exercise before evolving into a complete enterprise-style network security simulation. I first designed and tested multiple network topologies to understand the tradeoffs between bus, ring, star, and mesh architectures before settling on a star topology with centralized backbone routing.\n\nEach institution within the simulated town was segmented into separate VLANs representing different departments and wireless networks. I implemented 802.1Q trunking and Router-on-a-Stick inter-VLAN routing to allow communication between segmented subnets while maintaining logical isolation.\n\nAfter establishing local network functionality, I connected all institution routers through a centralized backbone network simulating internet infrastructure. Static routing tables were configured to manage inter-network communication, followed by NAT/PAT implementation to simulate real-world internet behavior and hide internal private addressing.\n\nThe project later evolved into a network security audit simulation. I implemented perimeter ACL filtering, deny-by-default policies, DMZ segmentation, static NAT for public-facing services, and a Cisco ASA 5506-X firewall separating internal employee networks from externally accessible infrastructure.\n\nFinally, I configured DHCP, DNS, and HTTP services to host internal documentation and conducted a formal NIST SP 800-30 risk assessment mapped against NIST SP 800-53 security controls to identify and remediate architectural weaknesses within the simulated environment.",
+    links: [
+      {
+        label: "GitHub",
+        url: "https://github.com/kcvenkat/nids-from-scratch",
+      },
+    ],
 
-        coursework: [
-            "Google Professional Cybersecurity Certificate"
-        ],
+    goal:
+      "Design and implement a custom network intrusion detection system while learning packet inspection, threat detection, parser development, and AI-assisted cybersecurity workflows.",
 
-        relatedLinks: [
-            {label: "Github", url: "https://github.com/kcvenkat/network-simulation"},
-            {label: "NIST SP 800-30 Risk Assessment Report", url: "https://drive.google.com/file/d/1YrsfRoQYSvcZauD8mixMO5DPmfri4oGz/view?usp=sharing"},
+    toolsUsed: [
+      "Python",
+      "Ubuntu",
+      "Scapy",
+      "tcpdump",
+      "Gemini API",
+    ],
 
-        ]
-    },
-    {
-        id: "lucy-ai",
-        name: "L.U.C.Y - Voice Enabled A.I. Assistant",
-        date: "September – December 2025",
-        desc: "Voice-enabled AI assistant to assist in automating productivity.",
-        imageDesc: "Image of terminal interface",
-        picture: lucy,
+    skillsLearned: [
+      "Network Programming",
+      "Packet Analysis",
+      "System Architecture",
+      "Concurrent Programming",
+      "Threading",
+      "Threat Detection",
+      "Rule Engine Development",
+      "Parser Design",
+      "AI Agent Integration",
+      "Performance Optimization",
+      "Software Modularization"
+    ],
 
-        skillsUsed: [
-            "Python",
-            "Modular Development",
-            "Speech Recognition",
-            "Natural Language Processing",
-            "Agentic Development",
-            "AI Workflow Automation",
-            "REST API Integration"
-        ],
+    stepsTaken: [
+      "Researched existing network intrusion detection systems and common threat detection methodologies.",
+      "Designed a modular architecture separating packet capture, rule processing, threat analysis, and user interaction.",
+      "Configured an Ubuntu virtual machine to stream captured packets for offline inspection.",
+      "Implemented packet sniffing and protocol analysis using Scapy and tcpdump.",
+      "Initially developed signature-based detection before redesigning the detection engine around a custom rule language.",
+      "Designed a lightweight NIDS rule syntax inspired by Snort to simplify writing detection rules.",
+      "Implemented multithreading so packet inspection, rule editing, and rule monitoring could run simultaneously.",
+      "Integrated Google's Gemini API to provide AI-assisted threat explanations and remediation recommendations.",
+      "Validated the system using simulated scans, spoofing attacks, and flood attacks."
+    ],
 
-        inspiration: "My favorite superhero is Iron Man. I remember thinking to myself while watching the movies, \"Wouldn't it be nice if I could have something like J.A.R.V.I.S that could help me be more productive?\" I decided to build L.U.C.Y (Literally Understands Commands and Yaps) to make simple scripts that I made on a day-to-day basis, like a calorie calculator or a timer, to increase my productivity.",
+    findings:
+      "Building a custom rule language greatly improved the flexibility of the detection engine while AI augmentation provided valuable context for detected threats without replacing traditional signature-based detection. Combining deterministic rules with LLM-generated explanations produced a system that was both explainable and practical.",
 
-        process: "Since I had never called AI-based APIs in the past, I started with research on what AI to use. Initially, I leaned towards Ollama with its powerful locally hosted AI model. However, despite my detailed system prompt, Ollama kept returning improperly formatted strings and I was unable to parse this data accurately to execute actions. As a result, I decided to pivot to Google's Gemini. While it needed an Internet connection to function, it provided vastly more accurate strings of parsable data with the same system prompt.\n\n After learning how to call the Gemini API to extract its natural language response, I started writing the programs to gather speech input and allow the AI to give text-to-speech output using the Python pyttsx3, Speech Recognition, and PyAudio libraries. Then, I made another module to handle file creation, execution, and deletion using the Python subprocess library. Finally, I used the Rich library for terminal UI formatting.",
+    recommendation:
+      "Future iterations could expand the rule language, integrate with SIEM platforms for centralized logging, implement native machine learning models, or migrate performance-critical components to C/C++ to support inline intrusion prevention.",
 
-        relatedLinks: [
-            {label: "Github", url: "https://github.com/kcvenkat/L.U.C.Y"},
-        ]
-    },
-]
+    lessonsLearned:
+      "This project taught me how to architect modular systems, coordinate concurrent processes using multithreading, design a simple parsing language, and securely integrate cloud AI services into performance-sensitive cybersecurity applications."
+  },
+
+  {
+    id: "network-sim",
+    name: "Network Security Simulation",
+    date: "June 2025 – May 2026",
+    picture: pkt,
+    imageDesc: "Diagram of the final enterprise network topology",
+
+    summary:
+      "Designed and implemented an enterprise-style network security simulation using Cisco Packet Tracer featuring VLAN segmentation, routing, firewall protection, DMZ architecture, and a formal NIST-based security assessment.",
+
+    links: [
+      {
+        label: "GitHub",
+        url: "https://github.com/kcvenkat/network-simulation",
+      },
+      {
+        label: "NIST SP 800-30 Risk Assessment",
+        url: "https://drive.google.com/file/d/1YrsfRoQYSvcZauD8mixMO5DPmfri4oGz/view?usp=sharing",
+      },
+    ],
+
+    goal:
+      "Apply networking concepts in a realistic enterprise environment while learning how to design, secure, and assess production-style network infrastructure.",
+
+    toolsUsed: [
+      "Cisco Packet Tracer",
+      "NIST SP 800-30",
+      "NIST SP 800-53"
+    ],
+
+    skillsLearned: [
+      "Subnetting",
+      "TCP/IP Networking",
+      "Static Routing",
+      "802.1Q VLAN Trunking",
+      "Router-on-a-Stick",
+      "Network Segmentation",
+      "NAT/PAT",
+      "Access Control Lists (ACLs)",
+      "Firewall Configuration",
+      "DMZ Design",
+      "Enterprise Network Architecture",
+      "Risk Assessment"
+    ],
+
+    stepsTaken: [
+      "Designed multiple network topologies before selecting a scalable star topology.",
+      "Segmented institutions into VLANs representing departments and wireless networks.",
+      "Configured Router-on-a-Stick inter-VLAN routing using 802.1Q trunking.",
+      "Connected institutional routers through a centralized backbone network.",
+      "Implemented static routing and NAT/PAT to simulate Internet connectivity.",
+      "Applied ACLs using a deny-by-default security model.",
+      "Configured a Cisco ASA firewall and established a DMZ for public-facing services.",
+      "Deployed DHCP, DNS, and HTTP services.",
+      "Conducted a NIST SP 800-30 risk assessment and mapped findings to NIST SP 800-53 controls."
+    ],
+
+    findings:
+      "Proper network segmentation significantly reduced unnecessary communication while layered controls such as ACLs, firewall policies, and DMZ isolation provided effective defense in depth. Performing a structured risk assessment identified architectural weaknesses that were not immediately visible during implementation.",
+
+    recommendation:
+      "Future improvements include migrating to dynamic routing protocols such as OSPF, introducing redundant infrastructure for high availability, deploying IDS/IPS capabilities, and recreating portions of the network in GNS3 or EVE-NG for more advanced simulations.",
+
+    lessonsLearned:
+      "This project strengthened my understanding of enterprise networking by connecting theoretical concepts with practical implementation. I gained experience configuring routers, switches, firewalls, and security controls while learning how network design decisions affect security, scalability, and maintainability."
+  },
+
+  {
+    id: "lucy-ai",
+    name: "L.U.C.Y. - Voice Enabled AI Assistant",
+    date: "September – December 2025",
+    picture: lucy,
+    imageDesc: "Terminal interface for L.U.C.Y.",
+
+    summary:
+      "Developed a modular voice-enabled AI assistant capable of understanding spoken commands, automating productivity tasks, and responding through speech synthesis using Google's Gemini API.",
+
+    links: [
+      {
+        label: "GitHub",
+        url: "https://github.com/kcvenkat/L.U.C.Y",
+      },
+    ],
+
+    goal:
+      "Build a personal AI assistant inspired by J.A.R.V.I.S. that automates everyday productivity tasks using natural voice interaction.",
+
+    toolsUsed: [
+      "Python",
+      "Gemini API",
+      "SpeechRecognition",
+      "PyAudio",
+      "pyttsx3",
+      "Rich",
+      "subprocess"
+    ],
+
+    skillsLearned: [
+      "REST API Integration",
+      "Natural Language Processing",
+      "Speech Recognition",
+      "Text-to-Speech",
+      "Prompt Engineering",
+      "Modular Software Design",
+      "AI Workflow Automation",
+      "Agentic Development"
+    ],
+
+    stepsTaken: [
+      "Evaluated several language models before selecting Gemini for more reliable structured outputs.",
+      "Integrated the Gemini API to convert natural language into executable commands.",
+      "Implemented speech recognition for capturing spoken input.",
+      "Added text-to-speech functionality for conversational responses.",
+      "Created modules responsible for file creation, execution, and deletion using Python's subprocess library.",
+      "Designed a modular architecture to simplify future expansion.",
+      "Improved the terminal experience using the Rich formatting library."
+    ],
+
+    findings:
+      "Reliable structured responses proved more valuable than local inference for automation workflows. Gemini consistently generated predictable outputs that were easier to parse, resulting in a significantly more dependable assistant.",
+
+    recommendation:
+      "Future versions could support local LLM inference, maintain long-term conversational memory, integrate with smart home devices, and adopt a planning-based agent framework capable of executing complex multi-step workflows autonomously.",
+
+    lessonsLearned:
+      "This project introduced me to AI API integration, prompt engineering, speech processing, modular software architecture, and the importance of building deterministic systems for reliable automation."
+  }
+];
