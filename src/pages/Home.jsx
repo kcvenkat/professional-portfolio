@@ -56,8 +56,8 @@ function Home(){
         <div className = "about item">
           <div className = "about-content">
             <div className = "about-title">About Me </div>
-            <div className = "about-text">As a <strong>sophomore studying Computer Science at Arizona State University</strong>, I've spent my second year finalizing an agenting AI-augmented NIDS and studying basic AI principles. On the certification side, I'm working toward the <strong>AZ900</strong>.</div>
-            <div className = "about-text">I like honing my skills by exploring new fields of cybersecurity, building projects based on my learning, and simulating real-world attacks with these projects. As a result, I'm comfortable working with security tools like <strong>SIEMs, packet sniffers, and command-line tools like Nmap</strong> for forensic analysis and incident response work. Long term, I'm looking to break into a security engineering or AI security role, working in <strong>Zero Trust, non-deterministic security, or  security systems engineering.</strong></div>
+            <div className = "about-text">As a <strong>sophomore studying Computer Science at Arizona State University</strong>, I've spent my second year developing agentic rule writing and modifying automations for SIEMS and learning about programming languages and paradigms.</div>
+            <div className = "about-text">I like honing my skills by exploring new fields of cybersecurity, building projects based on my learning, and simulating real-world attacks with these projects. As a result, I'm comfortable working with security tools like <strong>SIEMs, packet sniffers, and command-line tools like Nmap</strong> for forensic analysis and incident response work.</div>
           </div>
             <div className="pfp"><img src={profilePicture}></img></div>
           </div>
