@@ -55,12 +55,16 @@ function Home(){
         </div>
         <div className = "about item">
           <div className = "about-content">
-            <div className = "about-title">About Me </div>
-            <div className = "about-text">As a <strong>sophomore studying Computer Science at Arizona State University</strong>, I've spent my second year developing agentic rule writing and modifying automations for SIEMS and learning about programming languages and paradigms.</div>
-            <div className = "about-text">I like honing my skills by exploring new fields of cybersecurity, building projects based on my learning, and simulating real-world attacks with these projects. As a result, I'm comfortable working with security tools like <strong>SIEMs, packet sniffers, and command-line tools like Nmap</strong> for forensic analysis and incident response work.</div>
+            <h2 className = "about-title">About Me</h2>
+            <p className = "about-text">As a <strong>sophomore studying Computer Science at Arizona State University</strong>, I've spent my second year developing agentic rule writing and modifying automations for SIEMS and learning about programming languages and paradigms.</p>
+            <p className = "about-text">I like honing my skills by exploring new fields of cybersecurity, building projects based on my learning, and simulating real-world attacks with these projects. As a result, I'm comfortable working with security tools like <strong>SIEMs, packet sniffers, and command-line tools like Nmap</strong> for forensic analysis and incident response work.</p>
           </div>
-            <div className="pfp"><img src={profilePicture}></img></div>
+          <div className="pfp">
+            <div className="pfp-frame">
+              <img src={profilePicture} alt="Kaushik Venkatesh"></img>
+            </div>
           </div>
+        </div>
           <div className = "home-links item">
           <div className = "buttons">
             <Link to = "/projects"><button>View Projects</button></Link>

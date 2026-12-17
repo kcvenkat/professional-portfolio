@@ -10,3 +10,7 @@ body{
   font-family: "JetBrains Mono", monospace;
   color: white;
 }
+
+html {
+  background: #08070b;
+}

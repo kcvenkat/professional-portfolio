@@ -8,10 +8,13 @@ function Contact(){
 
     const [status, setStatus] = useState("");
     return (
-    <>
-        <h1 className = "title item">Contact Me</h1> 
-        <p className = "supports item">Send me an email and I'll reply at my earliest convenience.</p>
+    <main className="contact-page">
         <div className = "form-container item">
+          <div className="contact-copy">
+            <h1 className="contact-title">Contact Me</h1>
+            <p className="contact-support">Send me an email and I'll reply at my earliest convenience.</p>
+          </div>
+          <div className="contact-form-wrap">
             <form className = "contact-form" onSubmit={(e) => sendEmail(e, setStatus)}>
                 <label htmlFor="name" className="text-label">Name</label>
                 <input className="form-input" name="name" type="text" placeholder="ex. John Doe" required/>
@@ -33,9 +36,9 @@ function Contact(){
                 && 
                 <p className="supports">Wait {status.split("-")[1]} seconds before sending again</p>}
                 </form>
+          </div>
         </div>
-       
-    </>
+    </main>
     )
 }
 

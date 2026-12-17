@@ -1,7 +1,15 @@
 @import url(https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap);
 
 body{
-    background-color: black;
+    background-color: #08070b;
+}
+
+.home {
+    position: relative;
+}
+
+.home::before {
+    content: none;
 }
 
 .home-content{
@@ -31,21 +39,28 @@ body{
 }
 .home-content{
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .home-content::before{
     content: "";
     position: absolute;
-    inset: -30%;
-    background: radial-gradient(
-        ellipse 120% 80%,
-        #452092 1%,
-        black 30%, 
-        transparent 75%
-    );
     z-index: -1;
-    filter: blur(90px);
+    left: 50%;
+    top: 44%;
+    width: min(170vw, 1900px);
+    height: min(55vw, 600px);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse,
+      rgba(106, 53, 255, 0.50) 0%,
+      rgba(69, 32, 146, 0.34) 26%,
+      rgba(69, 32, 146, 0.16) 46%,
+      transparent 68%
+    );
+    filter: blur(12px);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
 }
 
 .home-links{
@@ -110,30 +125,75 @@ button:hover{
     pointer-events: auto;
 }
 .about{
-    display: flex;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
     align-items: center;
-    padding: 2vw 10vw;
-    background-color: #44209252;
-    margin: 3vw 0vw;
+    gap: clamp(2rem, 5vw, 5rem);
+    max-width: 1180px;
+    margin: 5rem auto;
+    padding: clamp(2rem, 4vw, 4.5rem);
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, rgba(106, 53, 255, 0.23), rgba(18, 15, 28, 0.93) 48%, rgba(8, 7, 11, 1));
+    border: 1px solid rgba(156, 118, 255, 0.24);
+    border-radius: 28px;
+    box-shadow:
+      18px 18px 0 rgba(69, 32, 146, 0.10),
+      0 40px 90px rgba(0, 0, 0, 0.38);
+}
+
+.about-content {
+    position: relative;
+    z-index: 1;
 }
 
 .about-title{
-    font-size: 3rem;
-    margin: 2vw 2vw;
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    margin: 0 0 1.5rem;
+    letter-spacing: -0.05em;
+    line-height: 1;
 }
 .about-text{
-    font-size: 1.2rem;
-    margin: 2vw 10vw 2vw 2vw;
+    max-width: 680px;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+    line-height: 1.75;
+    margin: 0 0 1.1rem;
 }
-.about .pfp img{
-    height: 25vw;
-    width: auto;
-    min-height: 200px;
-    min-width: 200px;
-    aspect-ratio: 1/1;
-    object-fit: cover;
+.about-text strong {
+    color: white;
+}
+
+.about .pfp {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    justify-self: end;
+}
+
+.pfp-frame {
+    position: relative;
+    width: clamp(180px, 24vw, 330px);
+    max-width: calc(100vw - 4rem);
+    aspect-ratio: 1;
+    padding: 8px;
+    border: 1px solid rgba(156, 118, 255, 0.38);
     border-radius: 50%;
-    border: 4px solid white;   
+    background: linear-gradient(145deg, rgba(106, 53, 255, 0.22), rgba(8, 7, 11, 0.82));
+    box-shadow:
+      14px 14px 0 rgba(69, 32, 146, 0.18),
+      0 30px 70px rgba(69, 32, 146, 0.22);
+}
+
+.about .pfp img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+    border-radius: 50%;
+    filter: saturate(0.82) contrast(1.05);
 }
 .home-links{
     margin: 4vw;
@@ -157,21 +217,25 @@ button:hover{
     text-align: center;
   }
   .about {
-    flex-direction: column;
-    padding: 2rem 1rem;
-    align-items: center;
+    grid-template-columns: 1fr;
+    margin: 3rem 1rem;
+    padding: 2rem 1.25rem 2.5rem;
+    gap: 2.5rem;
   }
-  .about .pfp img {
-    height: 50vw;
-    min-height: 150px;
+  .about .pfp {
+    justify-self: center;
+  }
+  .pfp-frame {
+    width: min(64vw, 280px);
+    max-width: calc(100vw - 3.5rem);
   }
   .about-title {
     font-size: clamp(1.5rem, 6vw, 3rem);
-    text-align: center;
+    text-align: left;
   }
   .about-text {
     font-size: clamp(0.9rem, 3.5vw, 1.2rem);
-    margin: 1rem;
+    margin: 0 0 1rem;
   }
   .buttons {
     flex-direction: column;
